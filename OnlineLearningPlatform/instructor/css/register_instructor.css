@@ -1,11 +1,11 @@
-/* ===== Universal selector ===== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* ===== Element selector ===== */
+
 body {
     background-color: #f0f2f5;
     font-family: Arial, sans-serif;
@@ -14,7 +14,7 @@ body {
     line-height: 1.5;
 }
 
-/* ===== Header + Navigation bar (ID selector, position, z-index, Flexbox) ===== */
+
 #main-header {
     position: sticky;
     top: 0;
@@ -29,7 +29,7 @@ body {
     box-shadow: 0 2px 8px #999999;
 }
 
-/* Logo / project name */
+
 .logo {
     display: flex;
     align-items: center;
@@ -56,12 +56,12 @@ body {
     transition: background-color 0.3s;
 }
 
-/* Pseudo-class: hover */
+
 .nav-link:hover {
     background-color: #2e86de;
 }
 
-/* Active page indication */
+
 .active {
     background-color: #ffffff;
     color: #1e3a5f;
@@ -72,7 +72,7 @@ body {
     background-color: #ffffff;
 }
 
-/* ===== Grouping selector: headings ===== */
+
 h1, h3 {
     color: #1e3a5f;
     margin-bottom: 1rem;
@@ -87,7 +87,7 @@ h3 {
     font-size: 1.1rem;
 }
 
-/* ===== Form container (box model, width vs max-width) ===== */
+
 .container {
     width: 90%;
     max-width: 450px;
@@ -99,7 +99,7 @@ h3 {
     box-shadow: 0 4px 12px #cccccc;
 }
 
-/* ===== Fieldset, labels and inputs ===== */
+
 fieldset {
     border: 1px solid #cccccc;
     border-radius: 8px;
@@ -129,7 +129,7 @@ input, select {
     font-size: 1rem;
 }
 
-/* Radio buttons on one line (display inline) */
+
 .radio-group {
     margin-bottom: 1rem;
 }
@@ -140,7 +140,7 @@ input, select {
     margin: 0 0.3rem 0 0.5rem;
 }
 
-/* ===== Buttons (class selector, hover, transition) ===== */
+
 .btn {
     display: inline;
     width: auto;
@@ -180,7 +180,7 @@ input, select {
     color: #1e3a5f;
 }
 
-/* ===== Footer ===== */
+
 #footer {
     margin-top: 2.5rem;
     padding: 1rem;
@@ -190,11 +190,21 @@ input, select {
     font-size: 0.9em;
 }
 
-/* ===== Validation error message (shown by JavaScript) ===== */
+
 .error {
     display: none;
     color: red;
     font-size: 13px;
     margin-top: -0.8rem;
+    margin-bottom: 1rem;
+}
+
+/* ===== PHP success message ===== */
+.success {
+    color: #1b7a2f;
+    background-color: #e6f6ea;
+    border: 1px solid #1b7a2f;
+    border-radius: 5px;
+    padding: 0.6rem;
     margin-bottom: 1rem;
 }

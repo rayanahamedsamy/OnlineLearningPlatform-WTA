@@ -1,7 +1,6 @@
 let form = document.getElementById("instructorForm");
 
 function validateForm(event) {
-    if (event) event.preventDefault();
     let isValid = true;
 
     // Name must not be empty
@@ -19,7 +18,8 @@ function validateForm(event) {
     // Email (must contain @ and .)
     let emailInput = document.getElementById("email");
     let emailError = document.getElementById("emailError");
-    if (!emailInput.value.includes("@") || !emailInput.value.includes(".")) {
+    // same check as PHP filter_var(): something@something.something
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
         emailInput.style.border = "2px solid red";
         emailError.style.display = "block";
         isValid = false;
@@ -73,12 +73,11 @@ function validateForm(event) {
         confirmError.style.display = "none";
     }
 
+    // Invalid: stop here. Valid: let the form go to PHP for server-side validation.
     if (!isValid) {
+        event.preventDefault();
         return false;
     }
-
-    alert("Registration Successful!");
-    form.reset();
     return true;
 }
 
