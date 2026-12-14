@@ -7,7 +7,7 @@ Login and Instructor Registration post to themselves; the rules live in the modu
 
 | Form | Page | Validation file | Predefined PHP functions used |
 |---|---|---|---|
-| Login | `commonui/view/login.php` | `commonui/control/login_validation.php` | isset, trim, empty, str_contains, filter_var, strlen, in_array |
-| Instructor Registration | `instructor/view/register_instructor.php` | `instructor/control/register_instructor_validation.php` | isset, trim, empty, filter_var, in_array, strlen, strcmp |
+| Login | `commonui/view/login.php` | `commonui/control/login_control.php` | isset, trim, empty, str_contains, filter_var, strlen, in_array |
+| Instructor Registration | `instructor/view/register_instructor.php` | `instructor/control/register_instructor_control.php` | isset, trim, empty, filter_var, in_array, strlen, strcmp |
 
 Login and Instructor Registration also keep their JavaScript validation. To see the PHP error messages on those two pages, turn off JavaScript in the browser (Chrome DevTools > Ctrl+Shift+P > "Disable JavaScript").

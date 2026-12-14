@@ -1,42 +1,4 @@
-<?php
-require_once __DIR__ . '/../control/register_instructor_validation.php';
-
-$errors  = [];
-$old     = [];
-$success = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    [$errors, $old] = validateInstructorRegistration($_POST);
-
-    if (empty($errors)) {
-        $success = 'Registration successful! You can now log in.';
-        $old = [];
-    }
-}
-
-// Small view helpers
-function old($key) {
-    global $old;
-    return htmlspecialchars($old[$key] ?? '', ENT_QUOTES);
-}
-function errorSpan($key, $defaultMessage) {
-    global $errors;
-    $id = $key . 'Error';
-    if (isset($errors[$key])) {
-        echo '<span class="error" id="' . $id . '" style="display:block">' . htmlspecialchars($errors[$key]) . '</span>';
-    } else {
-        echo '<span class="error" id="' . $id . '">' . $defaultMessage . '</span>';
-    }
-}
-function checked($key, $value) {
-    global $old;
-    return (($old[$key] ?? '') === $value) ? 'checked' : '';
-}
-function selected($key, $value) {
-    global $old;
-    return (($old[$key] ?? '') === $value) ? 'selected' : '';
-}
-?>
+<?php include "../control/register_instructor_control.php" ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -53,56 +15,54 @@ function selected($key, $value) {
         <li><a href="register_instructor.php" class="nav-link active">Instructor Register</a></li>
     </ul>
 
-    <form class="container" id="instructorForm" method="post" action="" novalidate>
+    <form class="container" id="instructorForm" action="" method="post" novalidate>
         <h1>Instructor Registration</h1>
 
-        <?php if ($success): ?>
-            <p class="success"><?= htmlspecialchars($success) ?></p>
-        <?php endif; ?>
+        <p class="success"><?php echo $successMsg; ?></p>
 
         <fieldset>
             <legend>Personal Information</legend>
 
             <label>Name:</label>
-            <input type="text" id="name" name="name" placeholder="Enter name" value="<?= old('name') ?>" required>
-            <?php errorSpan('name', 'Name cannot be empty'); ?>
+            <input type="text" id="name" name="name" placeholder="Enter name" value="<?php echo htmlspecialchars($name); ?>">
+            <span class="error" id="nameError"><?php echo $nameError; ?></span>
 
             <label>Email:</label>
-            <input type="email" id="email" name="email" placeholder="xyz@gmail.com" value="<?= old('email') ?>" required>
-            <?php errorSpan('email', 'Enter a valid email'); ?>
+            <input type="email" id="email" name="email" placeholder="xyz@gmail.com" value="<?php echo htmlspecialchars($email); ?>">
+            <span class="error" id="emailError"><?php echo $emailError; ?></span>
 
             <p class="field-title">Gender:</p>
             <p class="radio-group">
-                <input type="radio" name="gender" value="male" class="radio-input" <?= checked('gender', 'male') ?> required>Male
-                <input type="radio" name="gender" value="female" class="radio-input" <?= checked('gender', 'female') ?>>Female
+                <input type="radio" name="gender" value="male" class="radio-input" <?php if ($gender == "male") echo "checked"; ?>>Male
+                <input type="radio" name="gender" value="female" class="radio-input" <?php if ($gender == "female") echo "checked"; ?>>Female
             </p>
-            <?php errorSpan('gender', 'Select a gender'); ?>
+            <span class="error" id="genderError"><?php echo $genderError; ?></span>
 
             <label>City:</label>
             <select name="city">
-                <option value="dhaka" <?= selected('city', 'dhaka') ?>>Dhaka</option>
-                <option value="feni" <?= selected('city', 'feni') ?>>Feni</option>
+                <option value="dhaka" <?php if ($city == "dhaka") echo "selected"; ?>>Dhaka</option>
+                <option value="feni" <?php if ($city == "feni") echo "selected"; ?>>Feni</option>
             </select>
-            <?php errorSpan('city', 'Select a valid city'); ?>
+            <span class="error" id="cityError"><?php echo $cityError; ?></span>
         </fieldset>
 
         <fieldset>
             <legend>Account Information</legend>
 
             <label>Username:</label>
-            <input type="text" id="username" name="username" placeholder="Enter username" value="<?= old('username') ?>" required>
-            <?php errorSpan('username', 'Username must be at least 5 characters'); ?>
+            <input type="text" id="username" name="username" placeholder="Enter username" value="<?php echo htmlspecialchars($username); ?>">
+            <span class="error" id="usernameError"><?php echo $usernameError; ?></span>
 
             <label>Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required>
-            <?php errorSpan('password', 'Password must be at least 8 characters'); ?>
+            <input type="password" id="password" name="password" placeholder="Enter password">
+            <span class="error" id="passwordError"><?php echo $passwordError; ?></span>
 
             <label>Confirm Password:</label>
-            <input type="password" id="confirm_password" name="confirm_password" placeholder="Retype password" required>
-            <?php errorSpan('confirm_password', 'Passwords do not match'); ?>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="Retype password">
+            <span class="error" id="confirm_passwordError"><?php echo $confirmError; ?></span>
         </fieldset>
 
-        <input type="submit" value="Register" class="btn">
+        <input type="submit" name="submit" value="Register" class="btn">
         <input type="reset" value="Clear" class="btn btn-reset">
 
         <p class="form-link">Already have an account? <a href="../../commonui/view/login.php" class="text-link">Login</a></p>

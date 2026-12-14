@@ -181,7 +181,7 @@ input, select {
 
 /* ===== Validation error message (shown by JavaScript) ===== */
 .error {
-    display: none;
+    display: block;
     color: red;
     font-size: 13px;
     margin-top: -0.8rem;
@@ -196,4 +196,10 @@ input, select {
     border-radius: 5px;
     padding: 0.6rem;
     margin-bottom: 1rem;
+}
+
+/* ===== Hide PHP message boxes when they are empty ===== */
+.error:empty,
+.success:empty {
+    display: none;
 }

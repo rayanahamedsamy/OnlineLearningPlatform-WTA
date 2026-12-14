@@ -1,5 +1,16 @@
 let form = document.getElementById("instructorForm");
 
+function showError(input, errorBox, message) {
+    if (input) input.style.border = "2px solid red";
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+}
+
+function showOk(input, errorBox) {
+    if (input) input.style.border = "1px solid green";
+    errorBox.style.display = "none";
+}
+
 function validateForm(event) {
     let isValid = true;
 
@@ -7,70 +18,59 @@ function validateForm(event) {
     let nameInput = document.getElementById("name");
     let nameError = document.getElementById("nameError");
     if (nameInput.value.trim() === "") {
-        nameInput.style.border = "2px solid red";
-        nameError.style.display = "block";
+        showError(nameInput, nameError, "Name cannot be empty");
         isValid = false;
     } else {
-        nameInput.style.border = "1px solid green";
-        nameError.style.display = "none";
+        showOk(nameInput, nameError);
     }
 
-    // Email (must contain @ and .)
+    // Email (same check as PHP filter_var(): something@something.something)
     let emailInput = document.getElementById("email");
     let emailError = document.getElementById("emailError");
-    // same check as PHP filter_var(): something@something.something
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
-        emailInput.style.border = "2px solid red";
-        emailError.style.display = "block";
+        showError(emailInput, emailError, "Enter a valid email");
         isValid = false;
     } else {
-        emailInput.style.border = "1px solid green";
-        emailError.style.display = "none";
+        showOk(emailInput, emailError);
     }
 
     // Gender (one radio must be selected)
     let genderError = document.getElementById("genderError");
     if (!document.querySelector("input[name='gender']:checked")) {
-        genderError.style.display = "block";
+        showError(null, genderError, "Select a gender");
         isValid = false;
     } else {
-        genderError.style.display = "none";
+        showOk(null, genderError);
     }
 
     // Username (at least 5 characters)
     let usernameInput = document.getElementById("username");
     let usernameError = document.getElementById("usernameError");
     if (usernameInput.value.trim().length < 5) {
-        usernameInput.style.border = "2px solid red";
-        usernameError.style.display = "block";
+        showError(usernameInput, usernameError, "Username must be at least 5 characters");
         isValid = false;
     } else {
-        usernameInput.style.border = "1px solid green";
-        usernameError.style.display = "none";
+        showOk(usernameInput, usernameError);
     }
 
     // Password (at least 8 characters)
     let passwordInput = document.getElementById("password");
     let passwordError = document.getElementById("passwordError");
     if (passwordInput.value.length < 8) {
-        passwordInput.style.border = "2px solid red";
-        passwordError.style.display = "block";
+        showError(passwordInput, passwordError, "Password must be at least 8 characters");
         isValid = false;
     } else {
-        passwordInput.style.border = "1px solid green";
-        passwordError.style.display = "none";
+        showOk(passwordInput, passwordError);
     }
 
     // Confirm Password must match Password
     let confirmInput = document.getElementById("confirm_password");
     let confirmError = document.getElementById("confirm_passwordError");
     if (confirmInput.value === "" || confirmInput.value !== passwordInput.value) {
-        confirmInput.style.border = "2px solid red";
-        confirmError.style.display = "block";
+        showError(confirmInput, confirmError, "Passwords do not match");
         isValid = false;
     } else {
-        confirmInput.style.border = "1px solid green";
-        confirmError.style.display = "none";
+        showOk(confirmInput, confirmError);
     }
 
     // Invalid: stop here. Valid: let the form go to PHP for server-side validation.
@@ -99,7 +99,7 @@ form.addEventListener("reset", function () {
     document.querySelectorAll(".error").forEach((errorBox) => {
         errorBox.style.display = "none";
     });
-    form.querySelectorAll("input").forEach((field) => {
+    form.querySelectorAll("input, select").forEach((field) => {
         field.style.border = "";
     });
 });
